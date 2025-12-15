@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<form method="GET">
+    <input type="text" name="q" placeholder="Enter ID" value="{{ request.GET.q }}">
+    <button type="submit">Search</button>
+</form>
+
+{% if request.GET.q %}
+    {% if object %}
+        <h2>{{ object.title }}</h2>
+        <p>{{ object.content }}</p>
+    {% else %}
+        <p>No result found</p>
+    {% endif %}
+{% endif %}
+
+{% endblock content %}
